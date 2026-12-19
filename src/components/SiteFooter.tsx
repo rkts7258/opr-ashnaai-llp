@@ -28,7 +28,7 @@ export function SiteFooter() {
                 {company.registeredOffice.postalCode}
               </p>
               <p className="pt-2 font-mono tracking-wide">
-                LLPIN {company.llpin} · PAN {company.pan} · TAN {company.tan}
+                LLPIN {company.llpin}
               </p>
             </address>
           </div>

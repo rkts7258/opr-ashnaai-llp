@@ -48,8 +48,6 @@ describe("site content integrity", () => {
 
   it("carries the MCA incorporation identifiers and registered office", () => {
     expect(company.llpin).toBe("ADE-1689");
-    expect(company.pan).toBe("AAKFO5937E");
-    expect(company.tan).toBe("MRTO03703A");
     expect(company.incorporatedOn).toBe("2026-11-16");
     expect(registration.map((row) => row.label)).toContain("LLP Identification Number (LLPIN)");
     expect(registeredOfficeLine).toContain("201306");

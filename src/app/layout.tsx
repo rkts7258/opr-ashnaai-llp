@@ -87,8 +87,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               },
               identifier: [
                 { "@type": "PropertyValue", propertyID: "LLPIN", value: company.llpin },
-                { "@type": "PropertyValue", propertyID: "PAN", value: company.pan },
-                { "@type": "PropertyValue", propertyID: "TAN", value: company.tan },
               ],
             }),
           }}
