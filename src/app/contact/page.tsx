@@ -80,8 +80,19 @@ export default function ContactPage() {
                   <dd className="mt-1 text-paper">{company.legalForm}</dd>
                 </div>
                 <div>
-                  <dt className="text-mute">Base</dt>
-                  <dd className="mt-1 text-paper">{company.location}</dd>
+                  <dt className="text-mute">LLPIN</dt>
+                  <dd className="mt-1 font-mono text-xs tracking-wide text-paper">{company.llpin}</dd>
+                </div>
+                <div>
+                  <dt className="text-mute">Incorporated</dt>
+                  <dd className="mt-1 text-paper">{company.incorporatedOnLabel}</dd>
+                </div>
+                <div>
+                  <dt className="text-mute">Registered office</dt>
+                  <dd className="mt-1 leading-relaxed text-paper">
+                    {company.registeredOffice.line1}, {company.registeredOffice.city},{" "}
+                    {company.registeredOffice.state} {company.registeredOffice.postalCode}
+                  </dd>
                 </div>
               </dl>
             </Reveal>

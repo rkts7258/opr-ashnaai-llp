@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { company, thesisPillars } from "@/lib/site";
+import { company, incorporationNote, registration, thesisPillars } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,9 +34,34 @@ export default function AboutPage() {
             A small partnership built around one idea: evidence first.
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-mute">
-            {company.name} is a {company.legalForm.toLowerCase()} based in {company.location}. We
-            operate two desks — research and investment — that share conclusions but never shortcuts.
+            {company.name} is a {company.legalForm.toLowerCase()} registered in {company.location},
+            with its office in Greater Noida, Uttar Pradesh. We operate two desks — research and
+            investment — that share conclusions but never shortcuts.
           </p>
+        </div>
+      </section>
+
+      <section className="border-b">
+        <div className="container-x py-20">
+          <Reveal>
+            <p className="eyebrow">Registration</p>
+            <h2 className="mt-5 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+              Registered with the Ministry of Corporate Affairs.
+            </h2>
+            <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-mute">
+              {incorporationNote} Registration status can be verified on mca.gov.in.
+            </p>
+          </Reveal>
+          <Reveal delay={0.06} className="mt-10 overflow-hidden rounded-2xl border bg-ink/60">
+            <dl className="divide-y divide-line">
+              {registration.map((row) => (
+                <div key={row.label} className="grid gap-1 px-6 py-4 sm:grid-cols-[240px_1fr] sm:gap-6">
+                  <dt className="text-xs uppercase tracking-[0.12em] text-mute">{row.label}</dt>
+                  <dd className="text-sm leading-relaxed text-paper">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
 

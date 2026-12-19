@@ -21,6 +21,16 @@ export function SiteFooter() {
             >
               {company.email}
             </a>
+            <address className="mt-6 space-y-1 text-xs not-italic leading-relaxed text-mute">
+              <p>{company.registeredOffice.line1}</p>
+              <p>
+                {company.registeredOffice.city}, {company.registeredOffice.state}{" "}
+                {company.registeredOffice.postalCode}
+              </p>
+              <p className="pt-2 font-mono tracking-wide">
+                LLPIN {company.llpin} · PAN {company.pan} · TAN {company.tan}
+              </p>
+            </address>
           </div>
 
           <div>

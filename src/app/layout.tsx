@@ -76,8 +76,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               url: `https://${company.domain}`,
               description: company.description,
               email: company.email,
-              foundingDate: company.founded,
-              address: { "@type": "PostalAddress", addressCountry: "IN" },
+              foundingDate: company.incorporatedOn,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: company.registeredOffice.line1,
+                addressLocality: company.registeredOffice.city,
+                addressRegion: company.registeredOffice.state,
+                postalCode: company.registeredOffice.postalCode,
+                addressCountry: "IN",
+              },
+              identifier: [
+                { "@type": "PropertyValue", propertyID: "LLPIN", value: company.llpin },
+                { "@type": "PropertyValue", propertyID: "PAN", value: company.pan },
+                { "@type": "PropertyValue", propertyID: "TAN", value: company.tan },
+              ],
             }),
           }}
         />

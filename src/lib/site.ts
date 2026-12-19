@@ -8,10 +8,42 @@ export const company = {
   tagline: "Research capital for applied artificial intelligence.",
   description:
     "OPR ASHNAAI LLP is a research and investment partnership working on applied artificial intelligence: we study how intelligent systems are built, benchmarked and deployed, and we back the teams putting that work into production.",
-  founded: "2025",
+  founded: "2026",
   location: "India",
   legalForm: "Limited Liability Partnership",
+  llpin: "ADE-1689",
+  pan: "AAKFO5937E",
+  tan: "MRTO03703A",
+  incorporatedOn: "2026-11-16",
+  incorporatedOnLabel: "16 November 2026",
+  registrar: "Registrar of Companies, Central Registration Centre, Manesar",
+  registeredOffice: {
+    line1: "A-132, Delta-1, Greater Noida, Bisrakh",
+    city: "Gautam Buddha Nagar",
+    state: "Uttar Pradesh",
+    postalCode: "201306",
+    country: "India",
+  },
 } as const;
+
+export const registeredOfficeLine =
+  `${company.registeredOffice.line1}, ${company.registeredOffice.city}, ${company.registeredOffice.state} ${company.registeredOffice.postalCode}, ${company.registeredOffice.country}`;
+
+export type RegistrationRow = { label: string; value: string };
+
+export const registration: RegistrationRow[] = [
+  { label: "Registered name", value: company.name },
+  { label: "Legal form", value: company.legalForm },
+  { label: "LLP Identification Number (LLPIN)", value: company.llpin },
+  { label: "PAN", value: company.pan },
+  { label: "TAN", value: company.tan },
+  { label: "Date of incorporation", value: company.incorporatedOnLabel },
+  { label: "Registrar", value: company.registrar },
+  { label: "Registered office", value: registeredOfficeLine },
+];
+
+export const incorporationNote =
+  `Incorporated pursuant to section 12(1) of the Limited Liability Partnership Act, 2008. Certificate of Incorporation issued in Form 16 under rule 11(3) of the Limited Liability Partnership Rules, 2009.`;
 
 export type NavItem = { label: string; href: string };
 
