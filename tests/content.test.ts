@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { company, faqs, focusAreas, primaryNav, researchStudies, thesisPillars } from "@/lib/site";
+
+describe("site content integrity", () => {
+  it("exposes a non-empty primary navigation with real routes", () => {
+    expect(primaryNav.length).toBeGreaterThan(2);
+    for (const item of primaryNav) {
+      expect(item.href.startsWith("/")).toBe(true);
+      expect(item.href).not.toBe("#");
+      expect(item.label.length).toBeGreaterThan(1);
+    }
+  });
+
+  it("defines six focus areas with unique ids", () => {
+    expect(focusAreas).toHaveLength(6);
+    const ids = new Set(focusAreas.map((a) => a.id));
+    expect(ids.size).toBe(6);
+    for (const area of focusAreas) {
+      expect(area.summary.length).toBeGreaterThan(40);
+      expect(area.signals.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("has research notes with unique codes and statuses", () => {
+    const codes = new Set(researchStudies.map((s) => s.code));
+    expect(codes.size).toBe(researchStudies.length);
+    for (const study of researchStudies) {
+      expect(study.title.length).toBeGreaterThan(10);
+      expect(["Published", "In progress", "Scheduled"]).toContain(study.status);
+    }
+  });
+
+  it("defines thesis pillars, FAQs and company identity", () => {
+    expect(thesisPillars).toHaveLength(4);
+    expect(faqs.length).toBeGreaterThanOrEqual(4);
+    expect(company.name).toBe("OPR ASHNAAI LLP");
+    expect(company.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  });
+});
